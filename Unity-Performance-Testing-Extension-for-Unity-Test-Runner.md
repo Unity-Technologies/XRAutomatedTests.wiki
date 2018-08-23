@@ -4,6 +4,10 @@ The Unity Performance Testing Extension is a Unity Editor package that, when ins
 
 !["Use Development Build when running performance tests with Unity Test Runner"](https://github.com/Unity-Technologies/XRAutomatedTests/blob/2018.2/PerformanceTests/DevelopmentBuild_BuildSettings.png)
 
+This setting can also be set in `Setup()` method of the IPrebuildSetup class for a Unity Test Runner test using this type of command:
+
+`EditorUserBuildSettings.development = true;`
+
 ## Installing
 To install this package, follow the instructions in the [Package Manager documentation](https://docs.unity3d.com/Packages/com.unity.package-manager-ui@latest/index.html).
 
