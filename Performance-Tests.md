@@ -1,3 +1,20 @@
+##### Table of Contents  
+<a href="#intro">Intro</a>
+<br>
+<a href="#xrbuildoptions">XR Player Build Option Support</a>
+<br>
+<a href="#whatyouneed">What You''ll Need</a>
+<br>
+<a href="#howtorun">How to Run the Unity Performance Benchmark Tests</a>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#options">Options</a>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#usage">Usage</a>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#usage">Android</a>
+
+---
+<a name="intro"></a>
 ## Intro
 
 The Unity Performance Benchmark project contains a set of tests that use the [Unity Performance Test Extension](https://github.com/Unity-Technologies/XRAutomatedTests/wiki/Unity-Performance-Testing-Extension-for-Unity-Test-Runner) and that can be run using the [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html). These tests serve to provide examples of how you can compile a set of scenes and tests, leveraging the [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html) and [Unity Performance Test Extension](https://github.com/Unity-Technologies/XRAutomatedTests/wiki/Unity-Performance-Testing-Extension-for-Unity-Test-Runner), to establish performance metrics baselines in Unity for your development work, and then trend those metrics across changes. These performance tests should not be considered definitive, but rather a good starting point for you to customize and create new performance tests that are more tailored to your needs.
@@ -14,13 +31,15 @@ The Unity Performance Benchmark test project should be able to be run on any of 
 8. PS4
 9. XboxOne
 
+<a name="xrbuildoptions"></a>
 ## XR Player Build Option Support
 
 In addition to the default command line options provided by the [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html), the Unity Performance Benchmark project also implements `IPrebuildSetup` (see [PrebuildSetupAttribute](https://docs.unity3d.com/Manual/PlaymodeTestFramework.html)) where the command line is parsed for additional configuration options in order to programmatically build the player before running the tests in more varied configurations than are currently supported with the default [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html) command line options. Some of these _custom_ command line options allow you to build the Unity Player with XR support, but they are not required to run the tests.
 
 Therefore, you have the option to run the Unity Performance Benchmark tests in either non-XR or XR player configurations. It should be noted that the test scenes were put together with the idea that they would be run against XR platforms where rendering tends to be more CPU/GPU intensive. Thus, the scenes in the project may not be large or complex enough to stress non-XR player configurations in the way you require. If this is the case for you, a good option would be to augment the existing scenes, or create new ones, that deliver the load needed for rendering in your particular situation.
 
-## What You&#39;ll Need
+<a name="whatyouneed"></a>
+## What You''ll Need
 
 Here are the tools you&#39;ll need to start running the Unity Performance Benchmark tests.
 
@@ -34,6 +53,7 @@ These Performance Benchmark tests _are designed to be run from the command line_
 
 However, you can launch the Unity Editor with the same commands minus the `-runTests` and `-batchmode` command line options and then run the test in the Editor or Player from the Unity Test Runner window, but this method will not create the .xml result files needed for use with the Unity Performance Benchmark Reporter. Launching the Unity Editor with the command line options this way is a good way to test and debug your performance test code.
 
+<a name="howtorun"></a>
 ## How to Run the Unity Performance Benchmark Tests
 
 The command line option format to run the Unity Performance Benchmark Tests looks like this:
@@ -42,6 +62,7 @@ The command line option format to run the Unity Performance Benchmark Tests look
 
 All of the required command line options above are Unity Test Runner options. The optional command line options [-option…] are custom to the Unity Performance Benchmark Test project as defined in the IPrebuildSetup implementation:
 
+<a name="options"></a>
 ### Options
 
       --enabledxrtargets=VALUE
@@ -82,8 +103,10 @@ All of the required command line options above are Unity Test Runner options. Th
                              iOS Provisioning Profile ID. Use for deployment
                                and running tests on iOS device.
 
+<a name="usage"></a>
 ### Usage
 
+<a name="android"></a>
 #### Android
 
 **Example: No-XR Android with OpenGLES3, SingleThreaded rendering**
