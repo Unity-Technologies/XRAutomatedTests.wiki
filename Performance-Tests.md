@@ -1,55 +1,95 @@
-The Unity Performance Benchmark project contains a set of tests that use the [Unity Performance Test Extension](https://github.com/Unity-Technologies/PerformanceBenchmarkReporter/wiki/Unity-Performance-Testing-Extension) and that can be run using the [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html).
+## Intro
 
-## What You'll Need
-Here are the tools you'll need to start running the Unity Performance Benchmark tests.
+The Unity Performance Benchmark project contains a set of tests that use the [Unity Performance Test Extension](https://github.com/Unity-Technologies/XRAutomatedTests/wiki/Unity-Performance-Testing-Extension-for-Unity-Test-Runner) and that can be run using the [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html). These tests serve to provide examples of how you can compile a set of scenes and tests, leveraging the [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html) and [Unity Performance Test Extension](https://github.com/Unity-Technologies/XRAutomatedTests/wiki/Unity-Performance-Testing-Extension-for-Unity-Test-Runner), to establish performance metrics baselines in Unity for your development work, and then trend those metrics across changes. These performance tests should not be considered definitive, but rather a good starting point for you to customize and create new performance tests that are more tailored to your needs.
 
-**1. Unity Installation** version 2018.1 or forward is supportd by the Unity Performance Test Extension.
+The Unity Performance Benchmark test project should be able to be run on any of the official supported platforms of [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html), and have been run and tested against the platforms where noted below:
 
-**2. Performance Benchmark Tests** written in the  <a href="https://docs.unity3d.com/Manual/testing-editortestsrunner.html">Unity Test Runner</a> framework using the [Unity Performance Testing Extension](https://github.com/Unity-Technologies/PerformanceBenchmarkReporter/wiki/Unity-Performance-Testing-Extension) package. 
- 
-**3. Unity Performance Benchmark Reporter**  The [Unity Performance Benchmark Reporter](https://github.com/Unity-Technologies/PerformanceBenchmarkReporter/wiki/Home) enables the comparison of performance metric baselines and subsequent performance metrics (as generated using the Unity Test Runner with the Unity Performance Testing Extension) in an html report utilizing graphical visualizations.
+1. StandaloneWindows **\* tested**
+2. StandaloneWindows64 **\* tested**
+3. StandaloneOSXIntel
+4. StandaloneOSXIntel64
+5. iOS **\* tested**
+6. tvOS
+7. Android **\* tested**
+8. PS4
+9. XboxOne
 
+## XR Player Build Option Support
 
-These Performance Benchmark tests are designed to be run from the command line using the Unity executable where a set of command line arguments are passed to tell the Unity Test Runner where to write the test results .xml file, where to to find the project, as well as the configuration you want to run the tests in. 
+In addition to the default command line options provided by the [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html), the Unity Performance Benchmark project also implements `IPrebuildSetup` (see [PrebuildSetupAttribute](https://docs.unity3d.com/Manual/PlaymodeTestFramework.html)) where the command line is parsed for additional configuration options in order to programmatically build the player before running the tests in more varied configurations than are currently supported with the default [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html) command line options. Some of these _custom_ command line options allow you to build the Unity Player with XR support, but they are not required to run the tests.
 
-Here are some command line examples:
+Therefore, you have the option to run the Unity Performance Benchmark tests in either non-XR or XR player configurations. It should be noted that the test scenes were put together with the idea that they would be run against XR platforms where rendering tends to be more CPU/GPU intensive. Thus, the scenes in the project may not be large or complex enough to stress non-XR player configurations in the way you require. If this is the case for you, a good option would be to augment the existing scenes, or create new ones, that deliver the load needed for rendering in your particular situation.
 
->`Unity.exe -runTests -batchmode -projectPath C:\<whereEverYouDownloadedTo>\XRAutomatedTests-2018.2_0.1.1-Preview\PerformanceTests\UnityPerformanceBenchmark -testResults <YourLocation>\results\2018.2.2f1.xml -logfile <YourLocation>\UnityLog.txt -testPlatform StandaloneWindows64 -buildTarget StandaloneWindows64 -playergraphicsapi=Direct3D11 -mtRendering=false -graphicsJobs=false`
+## What You&#39;ll Need
 
-Unity test runner parameters:
--runTests      : Run tests from given project
--batchmode     : Run tests in batchmode without Editor GUI
--projectPath   : Path to project with tests
--testResults   : Path to output xml file. Saved in NUnit test result xml format with embebed performance test metrics for each test.
--testPlatform  : Platform to run tests with. [https://docs.unity3d.com/ScriptReference/BuildTarget.html]
+Here are the tools you&#39;ll need to start running the Unity Performance Benchmark tests.
 
-XRAutomatedTests parameters:
--playergraphicsapi : Graphics API. [https://docs.unity3d.com/ScriptReference/Rendering.GraphicsDeviceType.html]
--mtRendering       : Enable multithreaded rendering. [true, false]
--graphicsJobs      : Enable graphics. [true, false]
+**1. Unity Installation**  - version 2018.1 and forward is supported by the Unity Performance Test Extension.
 
-Commandline to generate benchmark report:
+**2. Performance Benchmark Tests**  - written in the [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html) framework using the [Unity Performance Testing Extension](https://github.com/Unity-Technologies/PerformanceBenchmarkReporter/wiki/Unity-Performance-Testing-Extension) package.
 
-dotnet UnityPerformanceBenchmarkReporter.dll --baselinexmlsource=c:\core\bencmarktest\results\2018.2.0b11.xml --testresultsxmlsource=C:\core\bencmarktest\results\2018.2.0f1.xml --testresultsxmlsource=C:\core\bencmarktest\results\2018.2.0f2.xml  --testresultsxmlsource=C:\core\bencmarktest\results\2018.2.3f1.xml --testresultsxmlsource=C:\core\bencmarktest\results\2018.2.3f1.xml
+**3. Unity Performance Benchmark Reporter**  - The [Unity Performance Benchmark Reporter](https://github.com/Unity-Technologies/PerformanceBenchmarkReporter/wiki/Home) enables the comparison of performance metric baselines and subsequent performance metrics (as generated using the Unity Test Runner with the Unity Performance Testing Extension) in an html report utilizing graphical visualizations.
 
-Reporter parameters:
-      --testresultsxmlsource=VALUE
-                             REQUIRED - Path to a test result XML filename or
-                               directory. Directories are searched resursively.
-                               You can repeat this option with multiple result
-                               file or directory paths.
-      --baselinexmlsource[=VALUE]
-                             OPTIONAL - Path to a baseline XML filename or
-                               directory. Directories are searched resursively.
-                               You can repeat this option with multiple
-                               baseline file or directory paths.
-      --reportdirpath[=VALUE]
-                             OPTIONAL - Path to directory where the
-                               UnityPerformanceBenchmark report will be written.
-                                Default is current working directory.
-      --sigfig[=VALUE]       OPTIONAL - Specify the number of significant
-                               figures to use when collecting and calculating
-                               thresholds and failures for non-integer based
-                               metrics (from the profiler, Camer.Render CPU
-                               time in milliseconds, for example). This value
-                               must be an integer >= 0.
+These Performance Benchmark tests _are designed to be run from the command line_ using the Unity executable where a set of command line arguments are passed to tell the Unity Test Runner where to write the test results .xml file, where to find the project, as well as the configuration you want to build the player in prior to running the tests.
+
+However, you can launch the Unity Editor with the same commands minus the `-runTests` and `-batchmode` command line options and then run the test in the Editor or Player from the Unity Test Runner window, but this method will not create the .xml result files needed for use with the Unity Performance Benchmark Reporter. Launching the Unity Editor with the command line options this way is a good way to test and debug your performance test code.
+
+## How to Run the Unity Performance Benchmark Tests
+
+The command line option format to run the Unity Performance Benchmark Tests looks like this:
+
+`Unity.exe -runTests -batchmode -projectPath <Path To Performance Test Project> -testResults <Path To A Writable Location>\<Your Result File Name>.xml -testPlatform <An Officially Supported Unity Test Runner Platform> -buildTarget <An Officially Supported Unity Test Runner Platform> [-option…]`
+
+All of the required command line options above are Unity Test Runner options. The optional command line options [-option…] are custom to the Unity Performance Benchmark Test project as defined in the IPrebuildSetup implementation:
+
+### Options
+
+      --enabledxrtargets=VALUE
+                             XR targets to enable in XR enabled players,
+                               separated by ';'. Values:
+                               "Oculus"
+                               "OpenVR"
+                               "cardboard"
+                               "daydream"
+      --playergraphicsapi=VALUE
+                             Optionally force player to use the specified
+                               GraphicsDeviceType. Direct3D11, OpenGLES2,
+                               OpenGLES3, PlayStationVita, PlayStation4,
+                               XboxOne, Metal, OpenGLCore, Direct3D12, N3DS,
+                               Vulkan, Switch, XboxOneD3D12
+      --stereoRenderingPath=VALUE
+                             StereoRenderingPath to use for XR enabled
+                               players. MultiPass, SinglePass, Instancing.
+                               Default is SinglePass.
+      --mtRendering          Enable or disable multithreaded rendering.
+                               Enabled is default. Use option to enable, or use
+                               option and append &#39;-&#39; to disable.
+      --graphicsJobs         Enable graphics jobs rendering. Disabled is
+                               default. Use option to enable, or use option and
+                               append &#39;-&#39; to disable.
+      --minimumandroidsdkversion=VALUE
+                             Minimum Android SDK Version to use. Default is
+                               AndroidApiLevel24. Use for deployment and
+                               running tests on Android device.
+      --targetandroidsdkversion=VALUE
+                             Target Android SDK Version to use. Default is
+                               AndroidApiLevel24. Use for deployment and
+                               running tests on Android device.
+      --appleDeveloperTeamID=VALUE
+                             Apple Developer Team ID. Use for deployment and
+                               running tests on iOS device.
+      --iOSProvisioningProfileID=VALUE
+                             iOS Provisioning Profile ID. Use for deployment
+                               and running tests on iOS device.
+
+### Usage
+
+#### Android
+
+**Example: No-XR Android with OpenGLES3, SingleThreaded rendering**
+
+`Unity.exe -runtTests -batchmode -projectPath C:\UnityPerformanceBenchmark -testResults C:\ Android_OpenGLES3_SinglethreadedRendering.xml -testPlatform Android -buildTarget Android -playergraphicsapi=OpenGLES3 -mtRendering-`
+
+**Example: XR Android with OpenGLES3, SingleThreaded rendering, GearVR SDK, SinglePass StereoRendering**
+
+`Unity.exe -runtTests -batchmode -projectPath C:\UnityPerformanceBenchmark -testResults C:\ Android_OpenGLES3_SinglethreadedRendering.xml -testPlatform Android -buildTarget Android -playergraphicsapi=OpenGLES3 -mtRendering-  -enabledxrtargets=Oculus -stereoRenderingPath=SinglePass`
