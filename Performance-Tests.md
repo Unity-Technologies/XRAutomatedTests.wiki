@@ -26,11 +26,11 @@ The Unity Performance Benchmark project contains a set of tests that use the [Un
 
 The Unity Performance Benchmark test project should be able to be run on any of the official supported platforms of [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html), and have been run and tested against the platforms where noted below:
 
-1. StandaloneWindows **\* tested**
-2. StandaloneOSX
-3. iOS **\* tested**
+1. StandaloneWindows <sup>**\* tested**</sup>
+2. StandaloneOSX <sup>**\*tested**</sup>
+3. iOS <sup>**\*tested**</sup>
 4. tvOS
-5. Android **\* tested**
+5. Android <sup>**\* tested**</sup>
 6. PS4
 7. XboxOne
 
@@ -51,10 +51,6 @@ Here are the tools you'll need to start running the Unity Performance Benchmark 
 **2. Performance Benchmark Tests**  - written in the [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html) framework using the [Unity Performance Testing Extension](https://github.com/Unity-Technologies/PerformanceBenchmarkReporter/wiki/Unity-Performance-Testing-Extension) package.
 
 **3. Unity Performance Benchmark Reporter**  - The [Unity Performance Benchmark Reporter](https://github.com/Unity-Technologies/PerformanceBenchmarkReporter/wiki/Home) enables the comparison of performance metric baselines and subsequent performance metrics (as generated using the Unity Test Runner with the Unity Performance Testing Extension) in an html report utilizing graphical visualizations.
-
-These Performance Benchmark tests _are designed to be run from the command line_ using the Unity executable where a set of command line arguments are passed to tell the Unity Test Runner where to write the test results .xml file, where to find the project, as well as the configuration you want to build the player in prior to running the tests.
-
-However, you can launch the Unity Editor with the same commands minus the `-runTests` and `-batchmode` command line options and then run the test in the Editor or Player from the Unity Test Runner window, but this method will not create the .xml result files needed for use with the Unity Performance Benchmark Reporter. Launching the Unity Editor with the command line options this way is a good way to test and debug your performance test code.
 
 <a name="howtorun"></a>
 # How to Run the Unity Performance Benchmark Tests
@@ -107,6 +103,10 @@ All of the required command line options above are Unity Test Runner options. Th
 **NOTE** for the `-enabledxrtargets=` option above, while it's valid to add multiple XR target SDK values here, with respect to running performance tests, it's more common to only add a single value here.
 
 **Tip** to enable single threaded rendering, use options '--mtRendering- --graphicsJobs-' (although disabling graphicsJobs is probably not necessary as it's default is disabled, this combination ensures single threaded rendering in the case that your test project has graphicsJobs enabled)
+
+**Tip** The Performance Benchmark tests _are designed to be run from the command line_ using the Unity executable where a set of command line arguments are passed to tell the Unity Test Runner where to write the test results .xml file, where to find the project, as well as the configuration you want to build the player in prior to running the tests.
+
+You can, however, launch the Unity Editor with the same commands _minus the `-runTests` and `-batchmode` command line options_ and then run the test in the Editor or Player from the Unity Test Runner window. This method _will not create the .xml result files needed for use with the Unity Performance Benchmark Reporter_. Launching the Unity Editor in this way manner is a good way to test and debug your performance test code.
 
 <a name="usage"></a>
 ## Usage
