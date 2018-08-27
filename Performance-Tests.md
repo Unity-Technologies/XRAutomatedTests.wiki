@@ -114,7 +114,7 @@ All of the required command line options above are Unity Test Runner options. Th
 <a name="android"></a>
 ### Android
 
-**Example: No-XR Android with OpenGLES3, SingleThreaded rendering**
+**Example: No-XR Android with OpenGLES3 Graphics API, SingleThreaded rendering**
 
 `Unity.exe -runtTests -batchmode -projectPath <pathToYourPerformanceTestProject> -testResults <pathToYourPerfTestResultsDirectory>/Android_OpenGLES3_SinglethreadedRendering.xml -testPlatform Android -buildTarget Android -playergraphicsapi=OpenGLES3 -mtRendering-`
 
@@ -125,28 +125,28 @@ All of the required command line options above are Unity Test Runner options. Th
 <a name="ios"></a>
 ### iOS
 
-**Example: No-XR iOS with OpenGLES3, SingleThreaded rendering**
+**Example: No-XR iOS with OpenGLES3 Graphics API, SingleThreaded rendering**
 
 `./Unity -runTests —batch mode -projectPath <pathToYourPerformanceTestProject> -testResults <pathToYourPerfTestResultsDirectory>/iOS_OpenGLES3_SinglethreadedRendering.xml -testPlatform iOS -buildTarget iOS -playergraphicsapi=OpenGLES3 -mtRendering- -appleDeveloperTeamID=<yourAppleDeveloperTeamID> -iOSProvisioningProfileID=<yourIosProvisionProfileID>`
 
-**Example: XR iOS with OpenGLES3, SingleThreaded rendering, Google Cardboard SDK, SinglePass StereoRendering**
+**Example: XR iOS with OpenGLES3 Graphics API, SingleThreaded rendering, Google Cardboard SDK, SinglePass StereoRendering**
 
 `./Unity -runTests —batch mode -projectPath <pathToYourPerformanceTestProject> -testResults <pathToYourPerfTestResultsDirectory>/iOS_OpenGLES3_SinglethreadedRendering.xml -testPlatform iOS -buildTarget iOS -playergraphicsapi=OpenGLES3 -mtRendering- -enabledxrtargets=cardboard -stereoRenderingPath=SinglePass -appleDeveloperTeamID=<yourAppleDeveloperTeamID> -iOSProvisioningProfileID=<yourIosProvisionProfileID>`
 
 <a name="osx"></a>
 ### OSX
 
-**Example: OSX with OpenGLES3, SingleThreaded rendering**
+**Example: OSX with Metal Graphics API, SingleThreaded rendering**
 
-`./Unity -runTests —batch mode -projectPath <pathToYourPerformanceTestProject> -testResults <pathToYourPerfTestResultsDirectory>/iOS_OpenGLES3_SinglethreadedRendering.xml -testPlatform iOS -buildTarget iOS -playergraphicsapi=OpenGLES3 -mtRendering- -appleDeveloperTeamID=<yourAppleDeveloperTeamID> -iOSProvisioningProfileID=<yourIosProvisionProfileID>`
+`./Unity -runTests —batch mode -projectPath <pathToYourPerformanceTestProject> -testResults <pathToYourPerfTestResultsDirectory>/OSX_Metal_SinglethreadedRendering.xml -testPlatform StandaloneOSX -buildTarget OSXUniversal -playergraphicsapi=Metal -mtRendering- -appleDeveloperTeamID=<yourAppleDeveloperTeamID> -iOSProvisioningProfileID=<yourIosProvisionProfileID>`
 
 <a name="windows"></a>
 ### Windows
 
-**Example: No-XR Windows with D3D11, SingleThreaded rendering**
+**Example: No-XR Windows with D3D11 Graphics API, SingleThreaded rendering**
 
-`Unity.exe -runtTests -batchmode -projectPath <pathToYourPerformanceTestProject> -testResults <pathToYourPerfTestResultsDirectory>/Android_OpenGLES3_SinglethreadedRendering.xml -testPlatform Android -buildTarget Android -playergraphicsapi=OpenGLES3 -mtRendering-`
+`Unity.exe -runtTests -batchmode -projectPath <pathToYourPerformanceTestProject> -testResults <pathToYourPerfTestResultsDirectory>/Windows_D3D11_SinglethreadedRendering.xml -testPlatform StandaloneWindows64 -buildTarget StandaloneWindows64 -playergraphicsapi=Direct3D11 -mtRendering-`
 
-**Example: XR Windows with D3D11, SingleThreaded rendering, Oculus SDK, SinglePass StereoRendering**
+**Example: XR Windows with D3D11 Graphics API, MultThreaded rendering, Oculus SDK, SinglePass StereoRendering**
 
-`Unity.exe -runtTests -batchmode -projectPath <pathToYourPerformanceTestProject> -testResults <pathToYourPerfTestResultsDirectory>/Android_OpenGLES3_SinglethreadedRendering.xml -testPlatform Android -buildTarget Android -playergraphicsapi=OpenGLES3 -mtRendering-  -enabledxrtargets=Oculus -stereoRenderingPath=SinglePass`
+`Unity.exe -runtTests -batchmode -projectPath <pathToYourPerformanceTestProject> -testResults <pathToYourPerfTestResultsDirectory>/Windows_D3D11_SinglethreadedRendering_Oculus_SinglePass.xml -testPlatform StandaloneWindows64 -buildTarget StandaloneWindows64 -playergraphicsapi=Direct3D11 -mtRendering  -enabledxrtargets=Oculus -stereoRenderingPath=SinglePass`
