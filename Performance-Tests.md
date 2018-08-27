@@ -3,6 +3,8 @@
 <br>
 <a href="#xrbuildoptions">XR Player Build Option Support</a>
 <br>
+<a href="#components">Unity Performance Benchmark Components</a>
+<br>
 <a href="#whatyouneed">What You''ll Need</a>
 <br>
 <a href="#howtorun">How to Run the Unity Performance Benchmark Tests</a>
@@ -40,6 +42,12 @@ The Unity Performance Benchmark test project should be able to be run on any of 
 In addition to the default command line options provided by the [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html), the Unity Performance Benchmark project also implements `IPrebuildSetup` (see [PrebuildSetupAttribute](https://docs.unity3d.com/Manual/PlaymodeTestFramework.html)) where the command line is parsed for additional configuration options in order to programmatically build the player before running the tests in more varied configurations than are currently supported with the default [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html) command line options. Some of these _custom_ command line options allow you to build the Unity Player with XR support, but they are not required to run the tests.
 
 Therefore, you have the option to run the Unity Performance Benchmark tests in either non-XR or XR player configurations. It should be noted that the test scenes were put together with the idea that they would be run against XR platforms where rendering tends to be more CPU/GPU intensive. Thus, the scenes in the project may not be large or complex enough to stress non-XR player configurations in the way you require. If this is the case for you, a good option would be to augment the existing scenes, or create new ones, that deliver the load needed for rendering in your particular situation.
+
+<a name="components"></a>
+# Unity Performance Benchmark Components
+The image below illustrates the components used to run performance tests and collect metrics with the Unity Test Runner framework and Performance Testing Extension, then establish baseline performance metrics against subsequent metric collection.
+
+![Unity Performance Benchmark Components](https://github.com/Unity-Technologies/PerformanceBenchmarkReporter/blob/2018.2/UnityPerformanceBenchmarkComponents.png)
 
 <a name="whatyouneed"></a>
 # What You'll Need
