@@ -1,6 +1,6 @@
-The Unity Performance Testing Extension is a Unity Editor package that, when installed, provides an API and test case decorators to make it easier to take measurements and record Unity profiler markers within the Unity Editor and built players. It also collects configuration metadata, such as build and player settings, which is useful when comparing data for against different hardware and configurations.
+The Unity Performance Testing Extension is a Unity Editor package that, when installed, provides an API and test case decorators to make it easier to take measurements/samples of Unity profiler markers, and other custom metrics outside of the profiler, within the Unity Editor and built players. It also collects configuration metadata, such as build and player settings, which is useful when comparing data for against different hardware and configurations.
 
-**Important Note:** In order to capture Unity profiler data using the Unity Performance Testing Extension, players must be built as a Development Build from the Unity Editor Build Settings.
+**Important Note:** In order to capture Unity profiler data using the Unity Performance Testing Extension, players must be built as a Development Build from the Unity Editor Build Settings. If you won't be collecting sample data from the Unity profiler, then this Development Build configuration is not necessary.
 
 !["Use Development Build when running performance tests with Unity Test Runner"](https://github.com/Unity-Technologies/XRAutomatedTests/blob/2018.2/PerformanceTests/DevelopmentBuild_BuildSettings.png)
 
