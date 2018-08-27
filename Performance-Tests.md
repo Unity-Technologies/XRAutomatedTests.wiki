@@ -1,8 +1,6 @@
 ##### Table of Contents   
-<a href="#intro">Intro</a>
-<br>
-<a href="#xrbuildoptions">XR Player Build Option Support</a>
-<br>
+<a href="#intro">Intro</a><br>
+<a href="#xrbuildoptions">XR Player Build Option Support</a><br>
 <a href="#components">Unity Performance Benchmark Components</a>
 <br>
 <a href="#whatyouneed">What You''ll Need</a>
@@ -20,6 +18,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#osx">OSX</a>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#windows">Windows</a>
+
 ---
 <a name="intro"></a>
 # Intro
