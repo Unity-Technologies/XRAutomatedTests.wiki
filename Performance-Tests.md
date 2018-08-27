@@ -58,6 +58,10 @@ Here are the tools you'll need to start running the Unity Performance Benchmark 
 
 **2. Performance Benchmark Tests**  - written in the [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html) framework using the [Unity Performance Testing Extension](https://github.com/Unity-Technologies/PerformanceBenchmarkReporter/wiki/Unity-Performance-Testing-Extension) package.
 
+The [XRAutomatedTests](https://github.com/Unity-Technologies/XRAutomatedTests) project contains a sample performance benchmark Unity project in the `PerformanceTests/UnityPerformanceBenchmark` subdirectory. [Download the latest released](https://github.com/Unity-Technologies/XRAutomatedTests/releases) sample project from the branch/release that corresponds to the major/minor version of Unity you'll be testing against (currently 2018.1 and forward is supported).
+ 
+ This sample project uses the Unity Test Runner framework and the Unity Performance Testing Extension. Feel free to start with this project, or use it to inspire your own performance test for your specific context.
+
 **3. Unity Performance Benchmark Reporter**  - The [Unity Performance Benchmark Reporter](https://github.com/Unity-Technologies/PerformanceBenchmarkReporter/wiki/Home) enables the comparison of performance metric baselines and subsequent performance metrics (as generated using the Unity Test Runner with the Unity Performance Testing Extension) in an html report utilizing graphical visualizations.
 
 <a name="howtorun"></a>
