@@ -11,8 +11,13 @@
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;<a href="#usage">Usage</a>
 <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#usage">Android</a>
-
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#android">Android</a>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#ios">iOS</a>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#osx">OSX</a>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#windows">Windows</a>
 ---
 <a name="intro"></a>
 # Intro
@@ -22,14 +27,12 @@ The Unity Performance Benchmark project contains a set of tests that use the [Un
 The Unity Performance Benchmark test project should be able to be run on any of the official supported platforms of [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html), and have been run and tested against the platforms where noted below:
 
 1. StandaloneWindows **\* tested**
-2. StandaloneWindows64 **\* tested**
-3. StandaloneOSXIntel
-4. StandaloneOSXIntel64
-5. iOS **\* tested**
-6. tvOS
-7. Android **\* tested**
-8. PS4
-9. XboxOne
+2. StandaloneOSX
+3. iOS **\* tested**
+4. tvOS
+5. Android **\* tested**
+6. PS4
+7. XboxOne
 
 <a name="xrbuildoptions"></a>
 # XR Player Build Option Support
@@ -58,7 +61,9 @@ However, you can launch the Unity Editor with the same commands minus the `-runT
 
 The command line option format to run the Unity Performance Benchmark Tests looks like this:
 
-`Unity.exe -runTests -batchmode -projectPath <Path To Performance Test Project> -testResults <Path To A Writable Location>\<Your Result File Name>.xml -testPlatform <An Officially Supported Unity Test Runner Platform> -buildTarget <An Officially Supported Unity Test Runner Platform> [-option…]`
+`Unity.exe -runTests -batchmode -projectPath <Path To Performance Test Project> -testResults <Path To A Writable Location>\<Your Result File Name>.xml -testPlatform <An Officially Supported Unity Test Runner Platform> -buildTarget <SupportedUnity --buildTarget value> [-option…]`
+
+See [supported Unity --buildTarget values here.](https://docs.unity3d.com/Manual/CommandLineArguments.html)
 
 All of the required command line options above are Unity Test Runner options. The optional command line options [-option…] are custom to the Unity Performance Benchmark Test project as defined in the IPrebuildSetup implementation:
 
@@ -127,3 +132,21 @@ All of the required command line options above are Unity Test Runner options. Th
 **Example: XR iOS with OpenGLES3, SingleThreaded rendering, Google Cardboard SDK, SinglePass StereoRendering**
 
 `./Unity -runTests —batch mode -projectPath <pathToYourPerformanceTestProject> -testResults <pathToYourPerfTestResultsDirectory>/iOS_OpenGLES3_SinglethreadedRendering.xml -testPlatform iOS -buildTarget iOS -playergraphicsapi=OpenGLES3 -mtRendering- -enabledxrtargets=cardboard -stereoRenderingPath=SinglePass -appleDeveloperTeamID=<yourAppleDeveloperTeamID> -iOSProvisioningProfileID=<yourIosProvisionProfileID>`
+
+<a name="osx"></a>
+### OSX
+
+**Example: OSX with OpenGLES3, SingleThreaded rendering**
+
+`./Unity -runTests —batch mode -projectPath <pathToYourPerformanceTestProject> -testResults <pathToYourPerfTestResultsDirectory>/iOS_OpenGLES3_SinglethreadedRendering.xml -testPlatform iOS -buildTarget iOS -playergraphicsapi=OpenGLES3 -mtRendering- -appleDeveloperTeamID=<yourAppleDeveloperTeamID> -iOSProvisioningProfileID=<yourIosProvisionProfileID>`
+
+<a name="windows"></a>
+### Windows
+
+**Example: No-XR Windows with D3D11, SingleThreaded rendering**
+
+`Unity.exe -runtTests -batchmode -projectPath <pathToYourPerformanceTestProject> -testResults <pathToYourPerfTestResultsDirectory>/Android_OpenGLES3_SinglethreadedRendering.xml -testPlatform Android -buildTarget Android -playergraphicsapi=OpenGLES3 -mtRendering-`
+
+**Example: XR Windows with D3D11, SingleThreaded rendering, Oculus SDK, SinglePass StereoRendering**
+
+`Unity.exe -runtTests -batchmode -projectPath <pathToYourPerformanceTestProject> -testResults <pathToYourPerfTestResultsDirectory>/Android_OpenGLES3_SinglethreadedRendering.xml -testPlatform Android -buildTarget Android -playergraphicsapi=OpenGLES3 -mtRendering-  -enabledxrtargets=Oculus -stereoRenderingPath=SinglePass`
