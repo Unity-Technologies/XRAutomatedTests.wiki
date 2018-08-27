@@ -67,7 +67,8 @@ The command line option format to run the Unity Performance Benchmark Tests look
 
 `Unity.exe -runTests -batchmode -projectPath <Path To Performance Test Project> -testResults <Path To A Writable Location>\<Your Result File Name>.xml -testPlatform <An Officially Supported Unity Test Runner Platform> -buildTarget <SupportedUnity --buildTarget value> [-option…]`
 
-See [supported Unity --buildTarget values here.](https://docs.unity3d.com/Manual/CommandLineArguments.html)
+* See [supported Unity --buildTarget values here.](https://docs.unity3d.com/Manual/CommandLineArguments.html)
+* See [supported Unity Test Runner -testPlatform values](https://docs.unity3d.com/Manual/PlaymodeTestFramework.html) under the "Running from the command line" section
 
 All of the required command line options above are Unity Test Runner options. The optional command line options [-option…] are custom to the Unity Performance Benchmark Test project as defined in the IPrebuildSetup implementation:
 
