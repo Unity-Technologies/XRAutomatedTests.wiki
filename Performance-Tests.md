@@ -1,4 +1,4 @@
-##### Table of Contents  
+##### Table of Contents   
 <a href="#intro">Intro</a>
 <br>
 <a href="#xrbuildoptions">XR Player Build Option Support</a>
