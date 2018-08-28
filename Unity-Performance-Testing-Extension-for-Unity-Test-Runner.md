@@ -50,9 +50,6 @@ Assembly definitions should reference `Unity.PerformanceTesting` in order to use
 }
 ```
 
-How to test internals can be found in the following link:
-https://q.unity3d.com/questions/992/how-to-test-internal-variables-in-the-editor-tests.html
-
 More information on how to create and run tests please refer to [Unity Test Runner docs](https://docs.unity3d.com/Manual/testing-editortestsrunner.html).
 
 
