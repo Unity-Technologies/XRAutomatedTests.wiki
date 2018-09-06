@@ -28,8 +28,8 @@ The Unity Performance Benchmark project contains a set of tests that use the [Un
 The Unity Performance Benchmark test project should be able to be run on any of the official supported platforms of [Unity Test Runner](https://docs.unity3d.com/Manual/testing-editortestsrunner.html), and have been run and tested against the platforms where noted below:
 
 1. StandaloneWindows <sup>**\* tested**</sup>
-2. StandaloneOSX <sup>**\*tested**</sup>
-3. iOS <sup>**\*tested**</sup>
+2. StandaloneOSX <sup>**\* tested**</sup>
+3. iOS <sup>**\* tested**</sup>
 4. tvOS
 5. Android <sup>**\* tested**</sup>
 6. PS4
