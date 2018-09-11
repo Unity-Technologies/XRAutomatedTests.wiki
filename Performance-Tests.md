@@ -91,6 +91,8 @@ All of the required command line options above are Unity Test Runner options. Th
                              StereoRenderingPath to use for XR enabled
                                players. Values: MultiPass, SinglePass, Instancing.
                                Default is SinglePass.
+      --scriptingbackend=VALUE
+                             Optionally specify the scripting backend to use. Values: IL2CPP, Mono. IL2CPP is default
       --mtRendering          Enable or disable multithreaded rendering.
                                Enabled is default. Use option to enable, or use
                                option and append '-' to disable.
