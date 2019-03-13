@@ -3,4 +3,4 @@ XRAutomatedTests is where you can find functional, performance, and other types 
 See links below or in the navigation bar to the right to get started:
 
 1. [Performance Tests](https://github.com/Unity-Technologies/XRAutomatedTests/wiki/Performance-Tests)
-2. [Functional Tests] (https://github.com/Unity-Technologies/XRAutomatedTests/blob/2018.3/FunctionalTests/README.md)
+2. [Functional Tests](https://github.com/Unity-Technologies/XRAutomatedTests/blob/2018.3/FunctionalTests/README.md)
